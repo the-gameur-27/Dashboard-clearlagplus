@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>ClearLagPlus</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+  <header>
+    <div class="hero reveal">
+      <h1>ClearLagPlus</h1>
+      <p>Optimisation des performances Minecraft</p>
+      <button class="download-btn" onclick="openDownloadModal()">Télécharger</button>
+    </div>
+  </header>
+
+  <!-- STATS -->
+  <section class="stats reveal">
+    <div class="container">
+      <div class="stats-grid">
+
+        <div class="stat">
+          <h2>10.9K+</h2>
+          <p>Téléchargements</p>
+        </div>
+
+        <div class="stat">
+          <h2>Java</h2>
+          <p>Forge Mod</p>
+        </div>
+
+        <div class="stat">
+          <h2>Open Source</h2>
+          <p>GitHub</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features reveal">
+    <div class="container">
+      <h2 class="section-title">Fonctionnalités</h2>
+
+      <div class="feature-grid">
+        <div class="feature">
+          <h3>Suppression intelligente des entités</h3>
+          <p>Réduit le lag en supprimant les entités inutiles.</p>
+        </div>
+
+        <div class="feature">
+          <h3>Système d'exclusions</h3>
+          <p>Empêche certaines entités d'être supprimées.</p>
+        </div>
+
+        <div class="feature">
+          <h3>Commandes avancées</h3>
+          <p>Gestion complète via /clearlag.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOADS / DASHBOARD -->
+  <section class="downloads reveal">
+    <div class="container">
+      <h2 class="section-title">Répartition des téléchargements</h2>
+
+      <div class="big-count">
+        <div id="totalCount" class="count-number">0</div>
+        <div class="count-label">Téléchargements totaux</div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="panel">
+          <h3>Sources</h3>
+
+          <div class="chart-container">
+            <canvas id="downloadsChart"></canvas>
+          </div>
+
+          <div class="legend">
+            <div class="legend-item">
+              <img src="img/curseforge.png" class="legend-logo" alt="CurseForge" />
+              <span>CurseForge</span>
+            </div>
+            <div class="legend-item">
+              <img src="img/modrinth.png" class="legend-logo" alt="Modrinth" />
+              <span>Modrinth</span>
+            </div>
+          </div>
+
+          <p id="downloadText"></p>
+        </div>
+
+        <div class="panel">
+          <h3>À propos</h3>
+          <p style="margin:0;color:rgba(255,255,255,.72);font-weight:650;line-height:1.5">
+            ClearLagPlus automatise le nettoyage d'entités/items inutiles et propose des exclusions par entité/mod,
+            ainsi que des commandes administrateur via <b>/clearlag</b>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Projet développé par Tanguy</p>
+  </footer>
+
+  <!-- Tooltip chart -->
+  <div id="chartTooltip" class="chart-tooltip" style="display:none;">
+    <img id="ttLogo" class="tt-logo" alt="" />
+    <div class="tt-text">
+      <div id="ttTitle" class="tt-title"></div>
+      <div id="ttValue" class="tt-value"></div>
+    </div>
+  </div>
+
+  <!-- Modal download -->
+  <div id="downloadModal" class="download-modal">
+    <div class="download-box">
+      <h3>Télécharger ClearLagPlus</h3>
+
+      <div class="download-options">
+        <a href="https://www.curseforge.com/minecraft/mc-mods/clearlagplus-1-0-0"
+           target="_blank" class="download-option curseforge">
+          <img src="img/curseforge.png" alt="CurseForge" />
+          <span>CurseForge</span>
+        </a>
+
+        <a href="https://modrinth.com/mod/clearlagplus"
+           target="_blank" class="download-option modrinth">
+          <img src="img/modrinth.png" alt="Modrinth" />
+          <span>Modrinth</span>
+        </a>
+      </div>
+
+      <button class="close-download" onclick="closeDownloadModal()">Fermer</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
